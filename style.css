@@ -1,0 +1,344 @@
+/* Base Styles & Variables */
+:root {
+    --blush-pink: #f8c6d0;
+    --cream: #fdf5e6;
+    --white: #ffffff;
+    --salmon-coral: #fa8072;
+    --soft-pink: #ffc0cb;
+    --light-salmon: #ffa07a;
+    --dusty-rose: #d8a7a7;
+    --lavender: #e6e6fa;
+    --mint: #bdfcc9;
+    --dark-text: #5a4a4a;
+    --light-text: #8c7b7b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--dark-text);
+    background: url('tlo.png') center/cover no-repeat;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    max-width: 100%;
+    width: 100%;
+    max-width: 1200px; /* Increased for better visibility of 9 names */
+    backdrop-filter: blur(10px);
+}
+
+header {
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-family: 'Dancing Script', cursive;
+    color: var(--salmon-coral);
+    font-size: 3rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: var(--light-text);
+    margin-bottom: 20px;
+}
+
+/* Spinner Styles */
+.spinner-container {
+    position: relative;
+    width: 100%;
+    height: 200px; /* Reduced height for better focus on names */
+    margin: 30px auto;
+    overflow: hidden;
+    border: 3px solid var(--salmon-coral);
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+}
+
+.spinner-track {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.spinner-reel {
+    display: flex;
+    height: 100%;
+    will-change: transform; /* Optimization for smoother animation */
+    backface-visibility: hidden; /* Prevent flickering */
+}
+
+.spinner-card {
+    min-width: calc(100% / 9 - 12px); /* Exactly 9 cards visible */
+    width: calc(100% / 9 - 12px); /* Fixed width for exactly 9 cards */
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.99);
+    margin: 0 6px;
+    border-radius: 12px;
+    position: relative;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+    border: 2px solid transparent;
+    backdrop-filter: blur(0.5px);
+    transition: transform 0.2s ease; /* Smooth hover effect */
+}
+
+.spinner-card:hover {
+    transform: scale(1.05);
+    z-index: 5;
+}
+
+.spinner-card-text {
+    font-weight: bold;
+    font-size: 16px; /* Slightly reduced for better fit */
+    color: #000;
+    text-align: center;
+    padding: 10px; /* Reduced padding */
+    font-family: 'Montserrat', sans-serif;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4);
+    background: rgba(255, 255, 255, 0.98);
+    border-radius: 10px;
+    width: 95%;
+    line-height: 1.3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+}
+
+/* Candy-themed rarity styles */
+.rarity-common {
+    border: 3px solid #87ceeb;
+    box-shadow: 0 0 15px rgba(135, 206, 235, 0.5);
+}
+
+.rarity-uncommon {
+    border: 3px solid #9370db;
+    box-shadow: 0 0 15px rgba(147, 112, 219, 0.5);
+}
+
+.rarity-rare {
+    border: 3px solid #ff6347;
+    box-shadow: 0 0 15px rgba(255, 99, 71, 0.5);
+}
+
+.rarity-mythic {
+    border: 3px solid #ffd700;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+}
+
+.rarity-legendary {
+    border: 3px solid #ff69b4;
+    box-shadow: 0 0 15px rgba(255, 105, 180, 0.5);
+}
+
+.spinner-marker {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(to bottom, #ff0000, #8b0000); /* More prominent red color */
+    box-shadow: 0 0 20px rgba(255, 0, 0, 1); /* Stronger red glow effect */
+    z-index: 10;
+    border-radius: 2px;
+    border: 2px solid #fff; /* Thicker white border for better visibility */
+    animation: pulse 1.5s infinite; /* Pulsing animation for attention */
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 15px rgba(255, 0, 0, 0.8);
+    }
+    50% {
+        box-shadow: 0 0 25px rgba(255, 0, 0, 1);
+    }
+    100% {
+        box-shadow: 0 0 15px rgba(255, 0, 0, 0.8);
+    }
+}
+
+/* Controls */
+.controls {
+    margin: 30px 0;
+}
+
+.btn-spin {
+    background: linear-gradient(to right, var(--salmon-coral), var(--soft-pink));
+    border: none;
+    padding: 15px 50px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: white;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(250, 128, 114, 0.4);
+    font-family: 'Dancing Script', cursive;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.btn-spin:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(250, 128, 114, 0.6);
+}
+
+.btn-spin:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Winner Display */
+.winner-display {
+    background: linear-gradient(to right, var(--blush-pink), var(--lavender));
+    padding: 25px;
+    border-radius: 15px;
+    margin-top: 20px;
+    animation: fadeIn 1s;
+    border: 2px solid var(--salmon-coral);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.winner-display h2 {
+    font-family: 'Dancing Script', cursive;
+    color: var(--salmon-coral);
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.winner-name {
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: var(--dark-text);
+    margin: 15px 0;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(to right, #ff0000, #8b0000);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Confetti Container */
+.confetti-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .container {
+        max-width: 95%;
+    }
+    
+    .spinner-card {
+        min-width: calc(100% / 9 - 8px);
+        width: calc(100% / 9 - 8px);
+    }
+    
+    .spinner-card-text {
+        font-size: 14px;
+        padding: 8px;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 20px 15px;
+    }
+    
+    h1 {
+        font-size: 2.2rem;
+    }
+    
+    .spinner-card {
+        min-width: calc(100% / 9 - 6px);
+        width: calc(100% / 9 - 6px);
+    }
+    
+    .spinner-card-text {
+        font-size: 12px;
+        padding: 6px;
+    }
+    
+    .btn-spin {
+        padding: 12px 30px;
+        font-size: 1.1rem;
+    }
+    
+    .winner-name {
+        font-size: 1.8rem;
+    }
+    
+    .winner-display h2 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .spinner-card {
+        min-width: calc(100% / 9 - 4px);
+        width: calc(100% / 9 - 4px);
+    }
+    
+    .spinner-card-text {
+        font-size: 10px;
+        padding: 4px;
+    }
+    
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    .subtitle {
+        font-size: 1rem;
+    }
+    
+    .winner-name {
+        font-size: 1.5rem;
+    }
+}
